@@ -1,0 +1,1658 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="The 10-Year ETF Catch-Up Blueprint — a practical retirement system for people over 50 who are ready to build real wealth with low-cost index funds.">
+    <title>The 10-Year ETF Catch-Up Blueprint</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Unbounded:wght@400;500;700;800&family=Figtree:wght@300;400;500&display=swap"
+        rel="stylesheet">
+
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --bg: #F7F4EF;
+            --bg2: #EFEBE2;
+            --navy: #0F1C2E;
+            --navy2: #192840;
+            --gold: #B8832A;
+            --gold2: #D9A03C;
+            --gold-lt: #F3E0B0;
+            --ink: #1A1610;
+            --ink2: #3C3528;
+            --ink3: #7A7060;
+            --white: #FFFFFF;
+
+            --display: 'Unbounded', sans-serif;
+            --serif: 'Instrument Serif', Georgia, serif;
+            --body: 'Figtree', system-ui, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: var(--body);
+            font-weight: 300;
+            background: var(--bg);
+            color: var(--ink);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        p {
+            margin-bottom: 1.4em;
+            line-height: 1.8;
+        }
+
+        p:last-child {
+            margin-bottom: 0;
+        }
+
+        strong {
+            font-weight: 500;
+        }
+
+        /* ── Layout ── */
+        .wrap {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+
+        .wrapS {
+            max-width: 620px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+
+        /* ── Reveal ── */
+        .rv {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity .75s ease, transform .75s ease;
+        }
+
+        .rv.on {
+            opacity: 1;
+            transform: none;
+        }
+
+        .d1 {
+            transition-delay: .12s;
+        }
+
+        .d2 {
+            transition-delay: .24s;
+        }
+
+        .d3 {
+            transition-delay: .36s;
+        }
+
+        .d4 {
+            transition-delay: .48s;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+
+            to {
+                opacity: 1;
+                transform: none;
+            }
+        }
+
+        /* ════════════════════════════
+           TOP BAR
+        ════════════════════════════ */
+        .topbar {
+            background: var(--navy);
+            padding: 11px 24px;
+            text-align: center;
+            font-family: var(--display);
+            font-size: .62rem;
+            font-weight: 500;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            color: var(--gold2);
+        }
+
+        /* ════════════════════════════
+           HERO
+        ════════════════════════════ */
+        #hero {
+            background: radial-gradient(circle at 50% 50%, rgba(184, 131, 42, 0.05) 0%, var(--bg) 75%);
+            padding: 45px 0 70px;
+            border-bottom: 1px solid rgba(0, 0, 0, .08);
+            text-align: center;
+        }
+
+        .hero-h1 {
+            font-family: var(--serif);
+            font-size: clamp(3rem, 6.5vw, 5.2rem);
+            font-weight: 400;
+            line-height: 1.05;
+            color: var(--ink);
+            letter-spacing: -.025em;
+            margin-bottom: 28px;
+            opacity: 0;
+            animation: fadeUp .75s ease .1s forwards;
+            max-width: 850px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-h1 em {
+            font-style: italic;
+            color: var(--gold);
+        }
+
+        .hero-sub {
+            font-size: 1.12rem;
+            color: var(--ink2);
+            line-height: 1.8;
+            max-width: 600px;
+            margin: 0 auto 30px;
+            opacity: 0;
+            animation: fadeUp .75s ease .22s forwards;
+        }
+
+        .hero-sub strong {
+            color: var(--ink);
+        }
+
+        .hero-cta {
+            opacity: 0;
+            animation: fadeUp .75s ease .35s forwards;
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* ── Buttons ── */
+        .btn {
+            display: inline-block;
+            font-family: var(--display);
+            font-weight: 700;
+            font-size: .72rem;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            transition: transform .15s ease, background .2s ease, color .2s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-primary {
+            background: var(--navy);
+            color: var(--white);
+            padding: 17px 38px;
+            box-shadow: 0 4px 18px rgba(15, 28, 46, 0.12);
+        }
+
+        .btn-primary:hover {
+            background: var(--navy2);
+            box-shadow: 0 6px 24px rgba(15, 28, 46, 0.22);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--ink3);
+            padding: 17px 0;
+            font-size: .75rem;
+            letter-spacing: .1em;
+        }
+
+        .btn-secondary:hover {
+            color: var(--ink);
+        }
+
+        /* ════════════════════════════
+           HOOK BAND
+        ════════════════════════════ */
+        #hook {
+            background: var(--navy);
+            padding: 64px 32px;
+            text-align: center;
+        }
+
+        .hook-h {
+            font-family: var(--display);
+            font-size: clamp(1.1rem, 2.8vw, 1.65rem);
+            font-weight: 800;
+            color: var(--white);
+            line-height: 1.35;
+            max-width: 680px;
+            margin: 0 auto 28px;
+            text-transform: uppercase;
+            letter-spacing: -0.01em;
+        }
+
+        .hook-h em {
+            color: var(--gold2);
+            font-style: normal;
+        }
+
+        .hook-content {
+            max-width: 580px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .hook-p {
+            font-size: 1.05rem;
+            color: rgba(255, 255, 255, .7);
+            line-height: 1.8;
+            margin-bottom: 24px;
+        }
+
+        .hook-p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* ════════════════════════════
+           FROM THE DESK OF THE AUTHOR
+        ════════════════════════════ */
+        #desk {
+            background: var(--bg);
+            padding: 96px 0;
+            border-bottom: 1px solid rgba(0, 0, 0, .08);
+        }
+
+        .desk-label {
+            font-family: var(--body);
+            font-size: .68rem;
+            font-weight: 500;
+            letter-spacing: .2em;
+            text-transform: uppercase;
+            color: var(--ink3);
+            display: block;
+            margin-bottom: 32px;
+        }
+
+        .desk-letter {
+            font-family: var(--serif);
+            font-size: clamp(1.25rem, 2.4vw, 1.45rem);
+            color: var(--ink2);
+            line-height: 1.85;
+        }
+
+        .desk-letter p {
+            margin-bottom: 1.6em;
+        }
+
+        .desk-letter strong {
+            font-weight: 600;
+            color: var(--ink);
+        }
+
+        .desk-letter em {
+            font-style: italic;
+        }
+
+        .desk-sig {
+            margin-top: 48px;
+            padding-top: 32px;
+            border-top: 1px solid rgba(0, 0, 0, .08);
+        }
+
+        .desk-sig-name {
+            font-family: var(--serif);
+            font-size: 1.65rem;
+            font-style: italic;
+            color: var(--ink);
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .desk-sig-title {
+            font-size: .72rem;
+            color: var(--ink3);
+            letter-spacing: .1em;
+            text-transform: uppercase;
+        }
+
+        .eyebrow {
+            font-family: var(--display);
+            font-size: .62rem;
+            font-weight: 600;
+            letter-spacing: .22em;
+            text-transform: uppercase;
+            color: var(--gold);
+            display: block;
+            margin-bottom: 20px;
+        }
+
+        .sec-h,
+        .sec-h-serif {
+            font-family: var(--display);
+            font-size: clamp(1.6rem, 3.8vw, 2.4rem);
+            font-weight: 800;
+            line-height: 1.15;
+            letter-spacing: -0.01em;
+            color: var(--ink);
+            margin-bottom: 32px;
+            text-transform: uppercase;
+        }
+
+        .sec-h em,
+        .sec-h-serif em {
+            color: var(--gold);
+            font-style: normal;
+        }
+
+        .body-copy {
+            font-size: 1.02rem;
+            color: var(--ink2);
+            line-height: 1.82;
+        }
+
+        /* ── For Whom ── */
+        #forwhom {
+            background: var(--bg2);
+            padding: 96px 0;
+            border-bottom: 1px solid rgba(0, 0, 0, .08);
+        }
+
+        .forwhom-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+            margin-top: 52px;
+            border: 1px solid rgba(0, 0, 0, .08);
+        }
+
+        .forwhom-item {
+            padding: 32px 36px;
+            border-bottom: 1px solid rgba(0, 0, 0, .08);
+            border-right: 1px solid rgba(0, 0, 0, .08);
+        }
+
+        .forwhom-item:nth-child(even) {
+            border-right: none;
+        }
+
+        .forwhom-item:nth-last-child(-n+2) {
+            border-bottom: none;
+        }
+
+        .forwhom-num {
+            font-family: var(--serif);
+            font-size: 2.8rem;
+            font-style: italic;
+            color: rgba(184, 131, 42, .2);
+            line-height: 1;
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .forwhom-text {
+            font-size: .95rem;
+            color: var(--ink2);
+            line-height: 1.75;
+        }
+
+        .forwhom-text strong {
+            color: var(--ink);
+            font-weight: 500;
+        }
+
+        /* ── Readiness ── */
+        #readiness {
+            padding: 110px 0 120px;
+            background: linear-gradient(180deg, var(--bg2) 0%, var(--bg) 100%);
+            border-bottom: 1px solid rgba(0, 0, 0, .08);
+            position: relative;
+        }
+
+        .readiness-h {
+            font-family: var(--serif);
+            font-size: clamp(2rem, 4.5vw, 3.4rem);
+            font-weight: 400;
+            line-height: 1.15;
+            color: var(--ink);
+            text-align: center;
+            margin-bottom: 56px;
+        }
+
+        .readiness-h em {
+            font-style: italic;
+            color: var(--gold);
+            display: block;
+            margin-top: 8px;
+        }
+
+        .readiness-convo {
+            max-width: 540px;
+            margin: 0 auto;
+            font-size: 1.12rem;
+            line-height: 1.85;
+            color: var(--ink2);
+        }
+
+        .readiness-convo p {
+            margin-bottom: 1.6em;
+        }
+
+        .readiness-convo strong {
+            color: var(--ink);
+            font-weight: 500;
+        }
+
+        .readiness-convo em {
+            font-style: italic;
+        }
+
+        /* ── Introduce Book ── */
+        #intro {
+            background: var(--bg);
+            padding: 100px 0;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+        }
+
+        .book-intro-grid {
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            gap: 60px;
+            align-items: start;
+            margin-top: 60px;
+        }
+
+        .book-cover-img {
+            width: 100%;
+            aspect-ratio: 2/3;
+            background: var(--navy);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 28px 20px;
+            text-align: center;
+            box-shadow: 6px 6px 0 var(--gold), 0 20px 60px rgba(13, 27, 42, .3);
+            position: relative;
+            border-radius: 2px 3px 3px 2px;
+        }
+
+        .book-cover-title {
+            font-family: var(--serif);
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--white);
+            line-height: 1.3;
+            margin-bottom: 16px;
+            position: relative;
+        }
+
+        .book-cover-line {
+            width: 32px;
+            height: 1px;
+            background: var(--gold);
+            margin: 0 auto 16px;
+        }
+
+        .book-cover-sub {
+            font-family: var(--body);
+            font-size: .6rem;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, .45);
+            line-height: 1.7;
+            position: relative;
+        }
+
+        /* ── What's Inside ── */
+        #inside {
+            background: var(--bg2);
+            padding: 110px 0;
+            border-bottom: 1px solid rgba(0, 0, 0, .08);
+        }
+
+        .inside-eyebrow {
+            text-align: center;
+            display: block;
+            margin-bottom: 16px;
+        }
+
+        .inside-h {
+            text-align: center;
+            font-family: var(--display);
+            font-size: clamp(1.8rem, 4vw, 2.6rem);
+            font-weight: 800;
+            line-height: 1.2;
+            letter-spacing: -0.01em;
+            color: var(--ink);
+            margin-bottom: 24px;
+            text-transform: uppercase;
+        }
+
+        .inside-h em {
+            color: var(--gold);
+            font-style: normal;
+        }
+
+        .inside-sub {
+            text-align: center;
+            margin: 0 auto 64px;
+            max-width: 580px;
+            font-size: 1.05rem;
+            color: var(--ink2);
+            line-height: 1.7;
+        }
+
+        .parts-container {
+            display: flex;
+            flex-direction: column;
+            gap: 48px;
+        }
+
+        .part-card {
+            background: rgba(255, 255, 255, 0.55);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            border-radius: 6px;
+            padding: 44px;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.01);
+            backdrop-filter: blur(8px);
+            transition: all 0.3s ease;
+        }
+
+        .part-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(184, 131, 42, 0.15);
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.03);
+            background: rgba(255, 255, 255, 0.85);
+        }
+
+        .part-header {
+            border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+            padding-bottom: 20px;
+            margin-bottom: 28px;
+        }
+
+        .part-number {
+            font-family: var(--display);
+            font-size: 0.6rem;
+            font-weight: 700;
+            letter-spacing: 0.18em;
+            color: var(--gold);
+            text-transform: uppercase;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .part-title {
+            font-family: var(--serif);
+            font-size: clamp(1.4rem, 3vw, 1.8rem);
+            font-weight: 400;
+            color: var(--navy);
+            line-height: 1.25;
+        }
+
+        .part-chapters {
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+        }
+
+        .chapter-row {
+            display: grid;
+            grid-template-columns: 56px 1fr;
+            gap: 20px;
+            align-items: start;
+        }
+
+        .chapter-num-badge {
+            font-family: var(--serif);
+            font-size: 1.15rem;
+            font-weight: 400;
+            font-style: italic;
+            color: var(--ink3);
+            background: rgba(0, 0, 0, 0.03);
+            border-radius: 4px;
+            width: 56px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(0, 0, 0, 0.04);
+        }
+
+        .chapter-details {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .chapter-title-text {
+            font-family: var(--body);
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--ink);
+            letter-spacing: 0.01em;
+            line-height: 1.3;
+        }
+
+        .chapter-desc-text {
+            font-size: 0.92rem;
+            color: var(--ink2);
+            line-height: 1.65;
+            margin: 0;
+        }
+
+        /* ── The Club Section ── */
+        #club {
+            background: var(--bg2);
+            padding: 110px 0 120px;
+            border-bottom: 1px solid rgba(0, 0, 0, .08);
+            position: relative;
+        }
+
+        .club-split {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 64px;
+            align-items: start;
+        }
+
+        .club-left {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .club-h2 {
+            font-family: var(--serif);
+            font-size: clamp(2.1rem, 4.8vw, 3.4rem);
+            font-weight: 400;
+            line-height: 1.1;
+            color: var(--navy);
+            margin-bottom: 28px;
+            letter-spacing: -0.02em;
+        }
+
+        .club-h2 em {
+            font-style: italic;
+            color: var(--gold);
+        }
+
+        .club-intro-p {
+            font-size: 1.05rem;
+            color: var(--ink2);
+            line-height: 1.8;
+            margin-bottom: 32px;
+            text-align: left;
+        }
+
+        .club-left-cta {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .club-btn {
+            display: inline-block;
+            background: var(--navy);
+            color: var(--white);
+            padding: 18px 44px;
+            font-family: var(--display);
+            font-weight: 700;
+            font-size: .72rem;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            text-decoration: none;
+            transition: background .2s, transform .15s, box-shadow .2s;
+            box-shadow: 0 4px 18px rgba(15, 28, 46, 0.1);
+        }
+
+        .club-btn:hover {
+            background: var(--navy2);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(15, 28, 46, 0.18);
+        }
+
+        .club-link-url {
+            font-family: var(--body);
+            font-size: .78rem;
+            color: var(--ink3);
+            letter-spacing: .05em;
+            text-decoration: none;
+            transition: color 0.2s ease;
+            margin-left: 2px;
+        }
+
+        .club-link-url:hover {
+            color: var(--gold);
+        }
+
+        .club-right {
+            display: flex;
+            flex-direction: column;
+            gap: 36px;
+        }
+
+        .club-item {
+            border-left: 3px solid rgba(184, 131, 42, 0.15);
+            padding-left: 24px;
+            transition: all 0.3s ease;
+        }
+
+        .club-item:hover {
+            border-left-color: var(--gold);
+            transform: translateX(4px);
+        }
+
+        .club-item-title {
+            font-family: var(--body);
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--navy);
+            margin-bottom: 8px;
+            letter-spacing: 0.01em;
+        }
+
+        .club-item-desc {
+            font-size: .94rem;
+            color: var(--ink2);
+            line-height: 1.65;
+            margin: 0;
+        }
+
+        /* ── FAQ Section ── */
+        #objections {
+            background: var(--bg);
+            padding: 120px 0;
+            border-bottom: 1px solid rgba(0, 0, 0, .08);
+        }
+
+        .obj-eyebrow {
+            text-align: center;
+            margin-bottom: 16px;
+        }
+
+        .obj-headline {
+            text-align: center;
+            margin-bottom: 72px;
+        }
+
+        .obj-item {
+            padding: 48px 0;
+            border-bottom: 1px solid rgba(0, 0, 0, .08);
+        }
+
+        .obj-item:first-child {
+            border-top: 1px solid rgba(0, 0, 0, .08);
+        }
+
+        .obj-item:last-child {
+            border-bottom: none;
+        }
+
+        .obj-q {
+            font-family: var(--serif);
+            font-size: clamp(1.45rem, 3.5vw, 1.95rem);
+            font-weight: 400;
+            font-style: italic;
+            color: var(--navy);
+            margin-bottom: 20px;
+            line-height: 1.3;
+            letter-spacing: -0.01em;
+        }
+
+        .obj-a {
+            font-size: .95rem;
+            color: var(--ink2);
+            line-height: 1.85;
+            max-width: 580px;
+        }
+
+        .obj-a strong {
+            color: var(--ink);
+            font-weight: 500;
+        }
+
+        /* ── Offer / Buy Box ── */
+        #offer {
+            background: var(--bg2);
+            padding: 96px 0;
+        }
+
+        .offer-card {
+            border: 1px solid rgba(0, 0, 0, .1);
+            overflow: hidden;
+            margin-top: 52px;
+        }
+
+        .offer-top {
+            background: var(--navy);
+            padding: 36px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .offer-top-title {
+            font-family: var(--body);
+            font-size: 1.45rem;
+            font-weight: 600;
+            color: var(--white);
+            letter-spacing: -0.01em;
+            line-height: 1.25;
+        }
+
+        .offer-top-sub {
+            font-family: var(--body);
+            font-size: .85rem;
+            color: rgba(255, 255, 255, .55);
+            margin-top: 6px;
+            font-weight: 300;
+            letter-spacing: 0;
+            text-transform: none;
+        }
+
+        .offer-badge-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 8px;
+        }
+
+        .offer-top-badge {
+            font-family: var(--body);
+            font-size: .68rem;
+            font-weight: 600;
+            color: var(--gold2);
+            background: rgba(184, 131, 42, 0.15);
+            border: 1px solid rgba(184, 131, 42, 0.25);
+            padding: 6px 14px;
+            border-radius: 100px;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .offer-top-badge-note {
+            font-family: var(--body);
+            font-size: .7rem;
+            color: rgba(255, 255, 255, .4);
+            letter-spacing: .04em;
+            margin-top: 0;
+            font-weight: 400;
+            text-transform: none;
+        }
+
+        .offer-body {
+            background: var(--bg);
+            padding: 40px 40px 36px;
+        }
+
+        .offer-lines {
+            margin-bottom: 36px;
+        }
+
+        .offer-line {
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+            padding: 13px 0;
+            border-bottom: 1px solid rgba(0, 0, 0, .07);
+            font-size: .95rem;
+            color: var(--ink2);
+            line-height: 1.55;
+        }
+
+        .offer-line:first-child {
+            border-top: 1px solid rgba(0, 0, 0, .07);
+        }
+
+        .offer-line-mark {
+            color: var(--gold);
+            flex-shrink: 0;
+            font-size: .9rem;
+            margin-top: 2px;
+        }
+
+        .btn-offer {
+            display: block;
+            background: var(--navy);
+            color: var(--white);
+            text-align: center;
+            padding: 20px;
+            font-family: var(--display);
+            font-weight: 700;
+            font-size: .82rem;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: background .2s, transform .15s;
+            width: 100%;
+        }
+
+        .btn-offer:hover {
+            background: var(--navy2);
+        }
+
+        .offer-guarantee {
+            text-align: center;
+            margin-top: 18px;
+            font-size: .8rem;
+            color: var(--ink3);
+            line-height: 1.65;
+        }
+
+        /* ── Close ── */
+        #close {
+            background: var(--navy);
+            padding: 100px 32px;
+            text-align: center;
+        }
+
+        .close-h {
+            font-family: var(--serif);
+            font-size: clamp(2.2rem, 5vw, 4rem);
+            font-weight: 400;
+            font-style: italic;
+            color: var(--white);
+            line-height: 1.15;
+            max-width: 640px;
+            margin: 0 auto 24px;
+        }
+
+        .close-h em {
+            font-style: normal;
+            color: var(--gold2);
+        }
+
+        .close-sub {
+            font-size: .98rem;
+            color: rgba(255, 255, 255, .4);
+            max-width: 420px;
+            margin: 0 auto 48px;
+            line-height: 1.7;
+        }
+
+        .btn-close {
+            display: inline-block;
+            background: var(--gold);
+            color: var(--navy);
+            padding: 20px 52px;
+            font-family: var(--display);
+            font-weight: 700;
+            font-size: .82rem;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            text-decoration: none;
+            transition: background .2s, transform .15s;
+        }
+
+        .btn-close:hover {
+            background: var(--gold2);
+            transform: translateY(-2px);
+        }
+
+        .close-note {
+            display: block;
+            margin-top: 18px;
+            font-size: .74rem;
+            color: rgba(255, 255, 255, .25);
+            letter-spacing: .06em;
+            text-transform: uppercase;
+        }
+
+        /* ── Footer ── */
+        footer {
+            background: var(--ink);
+            padding: 36px 32px;
+            text-align: center;
+        }
+
+        .ft {
+            font-size: .7rem;
+            color: rgba(255, 255, 255, .18);
+            line-height: 2;
+            letter-spacing: .04em;
+        }
+
+        .ft a {
+            color: rgba(255, 255, 255, .28);
+            text-decoration: none;
+        }
+
+        .ft a:hover {
+            color: rgba(255, 255, 255, .5);
+        }
+
+        /* ── Responsive ── */
+        @media(max-width: 680px) {
+            .book-intro-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .book-cover-mock {
+                max-width: 180px;
+                margin: 0 auto;
+            }
+
+            .offer-top {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .offer-badge-wrapper {
+                align-items: flex-start;
+                width: 100%;
+                margin-top: 8px;
+            }
+
+            .hero-cta {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .wrap,
+            .wrapS {
+                padding: 0 22px;
+            }
+
+            .offer-body,
+            .offer-top {
+                padding: 28px 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- TOP BAR -->
+    <div class="topbar">New Book — The 10-Year ETF Catch-Up Blueprint</div>
+
+    <!-- ════ HERO ════ -->
+    <section id="hero">
+        <div class="wrap">
+            <h1 class="hero-h1">
+                Retirement is a big step.<br>
+                <em>Here's how to take it</em><br>
+                with actual numbers.
+            </h1>
+            <p class="hero-sub">
+                Turn your current income into a structured retirement plan using simple ETFs, tax advantages, and
+                step-by-step monthly actions. Literally can be taken from your kitchen table.
+            </p>
+            <div class="hero-cta">
+                <a href="#offer" class="btn btn-primary">Get the Blueprint →</a>
+                <a href="#desk" class="btn btn-secondary">Read the story first ↓</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ════ HOOK BAND ════ -->
+    <div id="hook">
+        <div class="hook-content rv">
+            <p class="hook-p"
+                style="font-size: 1.25rem; font-weight: 500; color: var(--gold2); letter-spacing: 0.01em; margin-bottom: 24px; font-family: var(--serif); font-style: italic;">
+                There are two ways to arrive at fifty-something.</p>
+            <p class="hook-p" style="opacity: 0.8; margin-bottom: 16px; font-size: 1.02rem;">One is with the quiet
+                anxiety of looking back—wondering if you’ve run out of time and will be forced to work forever.</p>
+            <p class="hook-p" style="opacity: 0.8; margin-bottom: 32px; font-size: 1.02rem;">The other is with the deep
+                security of looking forward—stepping into a retirement built on true independence, dignity, and real
+                choice.</p>
+            <p class="hook-p"
+                style="font-size: 1.05rem; line-height: 1.8; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 28px; margin-top: 28px; color: rgba(255,255,255,0.9);">
+                To get to the other side, you don’t need luck or guilt. You just need a practical blueprint built around
+                exactly where you stand today—and a structured plan to make this next decade the most financially
+                powerful ten years of your life.</p>
+        </div>
+    </div>
+
+    <!-- ════ FROM THE DESK ════ -->
+    <section id="desk">
+        <div class="wrapS">
+            <span class="desk-label rv">From the desk of LeRoy Deal</span>
+            <div class="desk-letter rv d1">
+                <p>Let me be straight with you.</p>
+                <p>This book wasn't written for someone who started at 28, maxed their 401(k) every year, and just needs
+                    a little polish before coasting into retirement.</p>
+                <p>It was written for the person sitting across from me at fifty-something. <strong>The one quietly
+                        wondering if they've run out of time.</strong></p>
+                <p>Maybe it was years spent keeping the family afloat. Maybe a job that disappeared, or medical bills
+                    that didn't. Maybe you were too deep in the reality of living to stop and optimize it. Maybe no one
+                    ever handed you a real plan — in plain English, without the condescension.</p>
+                <p>Whatever brought you here — you're here now. And that's the only thing that matters.</p>
+                <p><strong>Late is not the same as finished.</strong></p>
+                <p>Ten focused years — built on consistent investing, low-cost ETFs, the right account choices, and IRS
+                    catch-up rules designed precisely for people in your position — can move the math significantly. Not
+                    overnight. Not magically. But meaningfully.</p>
+                <p>This book is that plan. No jargon. No guilt trips. No projections that only hold if everything goes
+                    perfectly. Just a system — explained like I'd explain it to a friend I actually cared about getting
+                    this right.</p>
+                <p>If you're ready to stop drifting and start building — this is where you start.</p>
+            </div>
+            <div class="desk-sig rv d2">
+                <span class="desk-sig-name">LeRoy Deal</span>
+                <span class="desk-sig-title">Author, The 10-Year ETF Catch-Up Blueprint</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ════ FOR WHOM ════ -->
+    <section id="forwhom">
+        <div class="wrap">
+            <span class="eyebrow rv" style="text-align:center; display:block;">Who this is for</span>
+            <h2 class="sec-h rv d1" style="text-align:center;">THIS BOOK HAS<br><em>ONE READER.</em></h2>
+            <p class="body-copy rv d2" style="text-align:center; max-width:520px; margin:0 auto 0;">You'll know within
+                the first chapter if that reader is you.</p>
+
+            <div class="forwhom-grid rv d3">
+                <div class="forwhom-item">
+                    <span class="forwhom-num">01</span>
+                    <p class="forwhom-text">You're over 50 with little or no retirement savings — and you know it.
+                        <strong>You're not looking for reassurance. You're looking for a plan.</strong>
+                    </p>
+                </div>
+                <div class="forwhom-item">
+                    <span class="forwhom-num">02</span>
+                    <p class="forwhom-text">Life got in the way. Caretaking. Job loss. Debt. Children. Medical bills.
+                        <strong>Real reasons, not excuses.</strong> This book treats them that way.
+                    </p>
+                </div>
+                <div class="forwhom-item">
+                    <span class="forwhom-num">03</span>
+                    <p class="forwhom-text">You want plain language, not financial jargon. <strong>Actionable steps, not
+                            vague advice.</strong> Real numbers, not best-case projections.</p>
+                </div>
+                <div class="forwhom-item">
+                    <span class="forwhom-num">04</span>
+                    <p class="forwhom-text">You're willing to commit. Not to perfection — to <strong>consistency over
+                            ten years.</strong> That's the only thing the system requires.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ════ READINESS ════ -->
+    <section id="readiness">
+        <div class="wrap">
+            <h2 class="readiness-h rv">
+                Nobody can guarantee<br>your retirement.
+                <em>But you can guarantee your readiness.</em>
+            </h2>
+
+            <div class="readiness-convo rv d1">
+                <p>Most late-starters find themselves completely frozen.</p>
+                
+                <p>And honestly? <strong>It is not your fault.</strong></p>
+                
+                <p>It’s because almost all the advice out there feels like it’s written in another language. You are handed complex asset allocation theories, intimidating Wall Street terminology, and calculators that make you feel guilty for things you didn’t do decades ago.</p>
+                
+                <p>It is designed to make you feel like you've already run out of time—so you throw your hands up and do nothing.</p>
+                
+                <p><strong>This blueprint was built specifically to solve that problem.</strong></p>
+                
+                <p>We skip the jargon, and we don't do guilt trips. We translate the complex rules of the tax code and index fund investing into a plain-English, logical checklist built precisely for the reality of fifty-something.</p>
+                
+                <p>To get there, you just need the willingness to look at your actual situation today—and take one practical, highly leveraged step at a time.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ════ INTRODUCE BOOK ════ -->
+    <section id="intro">
+        <div class="wrap">
+            <span class="eyebrow rv">The Book</span>
+            <h2 class="sec-h-serif rv d1"
+                style="font-family: var(--serif); font-size: clamp(2rem, 4.5vw, 3.4rem); font-weight: 400; line-height: 1.1; color: var(--ink); margin-bottom: 36px; text-transform: none;">
+                The 10-Year ETF<br><em style="font-style: italic; color: var(--gold);">Catch-Up Blueprint</em></h2>
+
+            <div class="book-intro-grid rv d2">
+                <div class="book-cover-mock" style="position: relative; flex-shrink: 0;">
+                    <div class="book-cover-img">
+                        <span class="book-cover-title">The 10-Year ETF Catch-Up Blueprint</span>
+                        <div class="book-cover-line"></div>
+                        <span class="book-cover-sub">A Late-Starter's Roadmap to Building Retirement Wealth with
+                            Low-Cost Index Funds</span>
+                    </div>
+                </div>
+                <div class="body-copy">
+                    <p>This is the book that tells you — with real numbers, not vague reassurances — exactly what's
+                        possible in the next ten years.</p>
+                    <p>Seventeen chapters. Five parts. One clear direction. It covers everything from finding money you
+                        didn't know you had, to building a portfolio that generates actual income, to understanding the
+                        IRS catch-up rules that most people over 50 never touch.</p>
+                    <p>It's not a course. Not a coaching program. It's a book you read, follow, and keep on your desk.
+                        Because every chapter builds toward the final one: <strong>a complete, month-by-month,
+                            year-by-year action plan</strong> you can start this week.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ════ WHAT'S INSIDE ════ -->
+    <section id="inside">
+        <div class="wrap">
+            <span class="eyebrow rv inside-eyebrow">What's inside</span>
+            <h2 class="inside-h rv d1">We've left nothing out.<br><em>Here is exactly what you'll find.</em></h2>
+            <p class="inside-sub rv d2">Every chapter earns its place. Here is a complete breakdown of every part of the
+                book, and why it is there.</p>
+
+            <div class="parts-container">
+                <!-- Part 1 -->
+                <div class="part-card rv d3">
+                    <div class="part-header">
+                        <span class="part-number">Part One</span>
+                        <h3 class="part-title">The Retirement Wake-Up Call</h3>
+                    </div>
+                    <div class="part-chapters">
+                        <div class="chapter-row">
+                            <span class="chapter-num-badge">Ch. 1</span>
+                            <div class="chapter-details">
+                                <h4 class="chapter-title-text">You're Not Too Late</h4>
+                                <p class="chapter-desc-text">This is where the plan begins — and where the guilt ends.
+                                    You'll finish this chapter with a clear decision framework, knowing what actually
+                                    matters, what to stop worrying about, and exactly what to do next.</p>
+                            </div>
+                        </div>
+                        <div class="chapter-row">
+                            <span class="chapter-num-badge">Ch. 2</span>
+                            <div class="chapter-details">
+                                <h4 class="chapter-title-text">The Retirement Crisis Nobody Prepared You For</h4>
+                                <p class="chapter-desc-text">Why so many people arrive at 50 without savings — honestly
+                                    explained. The systemic and personal reasons are addressed without judgment, and
+                                    without pretending the problem is smaller than it is.</p>
+                            </div>
+                        </div>
+                        <div class="chapter-row">
+                            <span class="chapter-num-badge">Ch. 3</span>
+                            <div class="chapter-details">
+                                <h4 class="chapter-title-text">The New Retirement Mindset</h4>
+                                <p class="chapter-desc-text">Anxiety doesn't earn interest. This chapter moves you from
+                                    passive worry to active agency — and sets the psychological foundation that makes
+                                    every tactical step that follows actually stick.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Part 2 -->
+                <div class="part-card rv d3">
+                    <div class="part-header">
+                        <span class="part-number">Part Two</span>
+                        <h3 class="part-title">Building Your Financial Foundation</h3>
+                    </div>
+                    <div class="part-chapters">
+                        <div class="chapter-row">
+                            <span class="chapter-num-badge">Ch. 4</span>
+                            <div class="chapter-details">
+                                <h4 class="chapter-title-text">Stop the Financial Bleeding First</h4>
+                                <p class="chapter-desc-text">The cash flow audit. Where your money is actually going,
+                                    the leaks you don't see, and how to redirect meaningful monthly income without
+                                    touching your lifestyle. You can't invest money you haven't found yet.</p>
+                            </div>
+                        </div>
+                        <div class="chapter-row">
+                            <span class="chapter-num-badge">Ch. 5</span>
+                            <div class="chapter-details">
+                                <h4 class="chapter-title-text">Increasing Income After 50</h4>
+                                <p class="chapter-desc-text">Practical income strategies for this stage of life — and
+                                    how every dollar of new income gets directed straight toward retirement, not
+                                    lifestyle expansion.</p>
+                            </div>
+                        </div>
+                        <div class="chapter-row">
+                            <span class="chapter-num-badge">Ch. 6</span>
+                            <div class="chapter-details">
+                                <h4 class="chapter-title-text">Protecting Your Household</h4>
+                                <p class="chapter-desc-text">One bad year can unravel three good ones. Emergency fund
+                                    sizing, insurance gaps most 50+ households don't know they have, and the safeguards
+                                    that turn a fragile plan into a resilient one.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Part 3 -->
+                <div class="part-card rv d3">
+                    <div class="part-header">
+                        <span class="part-number">Part Three</span>
+                        <h3 class="part-title">The ETF Catch-Up Blueprint</h3>
+                    </div>
+                    <div class="part-chapters">
+                        <div class="chapter-row">
+                            <span class="chapter-num-badge">Ch. 7</span>
+                            <div class="chapter-details">
+                                <h4 class="chapter-title-text">Why ETFs Are the Ideal Wealth-Building Tool</h4>
+                                <p class="chapter-desc-text">ETFs explained from the ground up — what they hold, how
+                                    they're priced, and why low-cost index funds give ordinary investors access to broad
+                                    diversification at a fraction of traditional costs.</p>
+                            </div>
+                        </div>
+                        <div class="chapter-row">
+                            <span class="chapter-num-badge">Ch. 8</span>
+                            <div class="chapter-details">
+                                <h4 class="chapter-title-text">Building Your First ETF Portfolio</h4>
+                                <p class="chapter-desc-text">Which funds to choose, how to combine them, where to hold
+                                    them. A core equity position. A dividend layer for income. A bond allocation sized
+                                    to your actual timeline — not a generic formula that ignores your real situation.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="chapter-row">
+                            <span class="chapter-num-badge">Ch. 9</span>
+                            <div class="chapter-details">
+                                <h4 class="chapter-title-text">The 10-Year Catch-Up Strategy</h4>
+                                <p class="chapter-desc-text">The heart of the book. Monthly contribution targets,
+                                    account prioritization, automation setup, and realistic projections for a late-start
+                                    investor. This is the blueprint everything else supports.</p>
+                            </div>
+                        </div>
+                        <div class="chapter-row">
+                            <span class="chapter-num-badge">Ch. 10</span>
+                            <div class="chapter-details">
+                                <h4 class="chapter-title-text">Surviving Market Crashes Without Quitting</h4>
+                                <p class="chapter-desc-text">The market will drop. Possibly dramatically. This chapter
+                                    was written specifically for that moment — because panic-selling is the only thing
+                                    that permanently locks in a loss. You'll understand what you own well enough to
+                                    hold.</p>
+                            </div>
+                        </div>
+                        <div class="chapter-row">
+                            <span class="chapter-num-badge">Ch. 11</span>
+                            <div class="chapter-details">
+                                <h4 class="chapter-title-text">Dividend ETFs and Passive Income</h4>
+                                <p class="chapter-desc-text">How dividend-focused ETFs generate real income — and how to
+                                    decide whether to reinvest that income now or draw it later. A practical path to a
+                                    portfolio that eventually pays you without selling a share.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Part 4 -->
+                <div class="part-card rv d3">
+                    <div class="part-header">
+                        <span class="part-number">Part Four</span>
+                        <h3 class="part-title">Accelerating the Plan</h3>
+                    </div>
+                    <div class="part-chapters">
+                        <div class="chapter-row">
+                            <span class="chapter-num-badge">Ch. 12</span>
+                            <div class="chapter-details">
+                                <h4 class="chapter-title-text">Tax Strategies That Matter After 50</h4>
+                                <p class="chapter-desc-text">Roth vs. Traditional — explained with real numbers for your
+                                    actual tax situation. Tax-loss harvesting basics. Every legal lever the tax code
+                                    hands people at this stage — most of which go completely unused.</p>
+                            </div>
+                        </div>
+                        <div class="chapter-row">
+                            <span class="chapter-num-badge">Ch. 13</span>
+                            <div class="chapter-details">
+                                <h4 class="chapter-title-text">How to Potentially Double Your Progress</h4>
+                                <p class="chapter-desc-text">The IRS catch-up rules that add significant annual
+                                    contribution room most people over 50 never use. Plus: how compounding behaves in
+                                    the final decade — and income-stacking strategies that accelerate the timeline.</p>
+                            </div>
+                        </div>
+                        <div class="chapter-row">
+                            <span class="chapter-num-badge">Ch. 14</span>
+                            <div class="chapter-details">
+                                <h4 class="chapter-title-text">Building Wealth Beyond ETFs</h4>
+                                <p class="chapter-desc-text">A clear-eyed look at complementary tools — real estate,
+                                    annuities, small business equity. Presented as options you should understand, not
+                                    requirements you must pursue.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Part 5 -->
+                <div class="part-card rv d3">
+                    <div class="part-header">
+                        <span class="part-number">Part Five</span>
+                        <h3 class="part-title">Creating Retirement Security</h3>
+                    </div>
+                    <div class="part-chapters">
+                        <div class="chapter-row">
+                            <span class="chapter-num-badge">Ch. 15</span>
+                            <div class="chapter-details">
+                                <h4 class="chapter-title-text">Designing Your Retirement Lifestyle</h4>
+                                <p class="chapter-desc-text">What will your life actually cost in retirement? Not the
+                                    national average — your number. Match it to your portfolio, your Social Security
+                                    timeline, and the income your plan will realistically generate.</p>
+                            </div>
+                        </div>
+                        <div class="chapter-row">
+                            <span class="chapter-num-badge">Ch. 16</span>
+                            <div class="chapter-details">
+                                <h4 class="chapter-title-text">Leaving a Legacy</h4>
+                                <p class="chapter-desc-text">Estate planning basics, beneficiary designations, and the
+                                    simple steps that prevent a lifetime of careful building from ending up tangled in
+                                    probate. You don't need a lawyer to get 80% of this right from the start.</p>
+                            </div>
+                        </div>
+                        <div class="chapter-row">
+                            <span class="chapter-num-badge">Ch. 17</span>
+                            <div class="chapter-details">
+                                <h4 class="chapter-title-text">Your 10-Year Action Plan</h4>
+                                <p class="chapter-desc-text">The final chapter consolidates the entire book into a
+                                    single, month-by-month, year-by-year execution roadmap. This is the page you keep
+                                    open. The one you return to every January. The plan you follow from here to year
+                                    ten.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ════ MID-PAGE CTA ════ -->
+    <div style="background: var(--navy); padding: 96px 32px; text-align: center; position: relative; overflow: hidden; border-top: 1px solid rgba(184, 131, 42, 0.15); border-bottom: 1px solid rgba(184, 131, 42, 0.15);">
+        <div style="content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 50% 50%, rgba(184, 131, 42, 0.08) 0%, transparent 70%); pointer-events: none;"></div>
+        
+        <div class="wrapS" style="position: relative; z-index: 1;">
+            <p class="rv" style="font-family: var(--serif); font-size: clamp(1.6rem, 4vw, 2.2rem); font-style: italic; color: var(--gold-lt); margin-bottom: 24px; line-height: 1.4; font-weight: 400; letter-spacing: -0.01em;">
+                The next click you make might be the most important one of your next ten years.
+            </p>
+            <p class="rv d1" style="font-family: var(--body); font-size: 1.02rem; color: rgba(255, 255, 255, 0.7); max-width: 480px; margin: 0 auto 36px; line-height: 1.65; font-weight: 300;">
+                Because that single decision today will decide if you actually start building—or just keep waiting.
+            </p>
+            <a href="#offer" class="btn btn-close rv d2" style="box-shadow: 0 4px 20px rgba(184, 131, 42, 0.2); transition: all 0.2s ease;">Start Building Today →</a>
+        </div>
+    </div>
+
+    <!-- ════ THE CLUB ════ -->
+    <section id="club">
+        <div class="wrap">
+            <div class="club-split">
+                <!-- Left Column: Copy & Primary CTA -->
+                <div class="club-left">
+                    <h2 class="club-h2 rv">The book gives you the strategy.<br><em>The Club is where you build it.</em></h2>
+                    
+                    <p class="club-intro-p rv d1">
+                        The book gives you the core system. The Club is where you bring it to life. It is the practical space where you actually open your accounts, calculate your catch-up contribution limits, design your automated allocations, and track your cash flow.
+                    </p>
+                    
+                    <p class="club-intro-p rv d2" style="margin-top: -12px; font-weight: 400; color: var(--ink);">
+                        We created the Club to give you the ongoing guidance, tools, and step-by-step help you need to confidently put the blueprint into action and stay consistent.
+                    </p>
+
+                    <div class="club-left-cta rv d3" style="margin-top: 12px;">
+                        <a href="https://www.buildretirementwealthclub.com/" class="club-btn" target="_blank" rel="noopener">Explore the Club →</a>
+                        <a href="https://www.buildretirementwealthclub.com/" class="club-link-url" target="_blank" rel="noopener">buildretirementwealthclub.com</a>
+                    </div>
+                </div>
+
+                <!-- Right Column: Interactive feature blocks with light-up left borders -->
+                <div class="club-right">
+                    <!-- Item 1 -->
+                    <div class="club-item rv d1">
+                        <h3 class="club-item-title">Additional Guides</h3>
+                        <p class="club-item-desc">Extra books that go deeper when you need them. Simple, step-by-step guides on taxes, saving more after age 50, and protecting your family—ready for you whenever you want to take the next step.</p>
+                    </div>
+                    
+                    <!-- Item 2 -->
+                    <div class="club-item rv d2">
+                        <h3 class="club-item-title">Easy Video Courses</h3>
+                        <p class="club-item-desc">Short videos that show you exactly what to do. No complicated terms—just quick guides showing you where to click, how to open your savings accounts, and how to set up your automatic weekly deposits.</p>
+                    </div>
+                    
+                    <!-- Item 3 -->
+                    <div class="club-item rv d3">
+                        <h3 class="club-item-title">A Simple Weekly Email</h3>
+                        <p class="club-item-desc">A quick weekly email to keep you on track. No confusing news, scary headlines, or guess-work. Just clear updates, helpful reminders, and easy ways to keep your money growing.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ════ OBJECTIONS / FAQ ════ -->
+    <section id="objections">
+        <div class="wrapS">
+            <span class="eyebrow rv obj-eyebrow">Before you decide</span>
+            <h2 class="sec-h rv d1 obj-headline">THE QUESTIONS<br><em>WORTH ASKING.</em></h2>
+
+            <div class="obj-item rv">
+                <p class="obj-q">"I have almost nothing saved. Is this even for me?"</p>
+                <p class="obj-a">Especially you. The book doesn't start with asking you to invest big sums of money—it starts with a simple look at your monthly household spending. We help you find money you are already making but might be losing to small, hidden costs. <strong>Most readers find extra savings in the very first chapter.</strong> Once you find those savings, you can start building.</p>
+            </div>
+
+            <div class="obj-item rv">
+                <p class="obj-q">"I don't understand investing. Will I get lost?"</p>
+                <p class="obj-a">Not at all. Everything is explained from the absolute beginning—including how basic savings and investments work, how to set them up, and exactly how to put your money into them. If you have ever opened an online bank account or paid a bill online, you can easily follow this book. <strong>We use simple, every-day words and explain every step.</strong></p>
+            </div>
+
+            <div class="obj-item rv">
+                <p class="obj-q">"What if the market crashes right after I start?"</p>
+                <p class="obj-a">It might. We wrote Chapter 10 specifically to address this fear. When the market goes down, it feels scary, but if you understand what you own, you will realize it's actually like a store running a big sale. <strong>You only lose money if you panic and pull your money out.</strong> This book gives you the peace of mind and the simple plan to stay steady and come out stronger on the other side.</p>
+            </div>
+
+            <div class="obj-item rv">
+                <p class="obj-q">"Can ten years actually make a meaningful difference?"</p>
+                <p class="obj-a">Absolutely. Saving and investing consistently for ten years, combined with special tax-saving rules for people over 50, can build a real financial safety net by the time you reach 65. <strong>It won’t make you a millionaire overnight, but it can give you a very real, monthly check to add to your Social Security.</strong> We use honest, down-to-earth numbers—not dream scenarios.</p>
+            </div>
+
+            <div class="obj-item rv">
+                <p class="obj-q">"How is this different from other retirement books?"</p>
+                <p class="obj-a">Most retirement guides are written for people who started saving in their twenties. This book was written specifically for the late starter. It is a complete, friendly guide that covers how to manage your monthly budget, where to put your savings, how to lower your taxes, and a month-by-month checklist to follow. <strong>It gives you everything you need in one plain-English plan.</strong></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ════ OFFER ════ -->
+    <section id="offer">
+        <div class="wrapS">
+            <span class="eyebrow rv" style="text-align:center; display:block; margin-bottom:12px;">Everything you
+                get</span>
+            <h2 class="sec-h rv d1" style="text-align:center;">THE BLUEPRINT.<br><em>YOUR DECADE.</em></h2>
+
+            <div class="offer-card rv d2">
+                <div class="offer-top">
+                    <div>
+                        <h3 class="offer-top-title">The 10-Year ETF Catch-Up Blueprint</h3>
+                        <p class="offer-top-sub">A Late-Starter's Roadmap to Retirement Wealth</p>
+                    </div>
+                    <div class="offer-badge-wrapper">
+                        <span class="offer-top-badge">Instant digital access</span>
+                        <p class="offer-top-badge-note">Read on any device · Keep forever</p>
+                    </div>
+                </div>
+                <div class="offer-body">
+                    <div class="offer-lines">
+                        <div class="offer-line"><span class="offer-line-mark">→</span>All 17 chapters — the complete
+                            five-part system from mindset reset to year-ten roadmap</div>
+                        <div class="offer-line"><span class="offer-line-mark">→</span>The <strong>cash flow
+                                audit</strong> framework (Chapter 4) — find the income already in your household that's
+                            going nowhere useful</div>
+                        <div class="offer-line"><span class="offer-line-mark">→</span>Plain-English ETF guide — what to
+                            buy, where to hold it, exactly how to get started</div>
+                        <div class="offer-line"><span class="offer-line-mark">→</span>Full IRS catch-up contribution
+                            walkthrough — the annual advantage most people over 50 never touch</div>
+                        <div class="offer-line"><span class="offer-line-mark">→</span>Roth vs. Traditional strategy —
+                            explained for your specific tax situation, with real numbers</div>
+                        <div class="offer-line"><span class="offer-line-mark">→</span>Market crash protocol — what to do
+                            (and not do) when the market drops 30% in year two</div>
+                        <div class="offer-line"><span class="offer-line-mark">→</span>Dividend ETF income strategy — how
+                            to build a portfolio that eventually pays you without selling</div>
+                        <div class="offer-line"><span class="offer-line-mark">→</span>The <strong>month-by-month,
+                                year-by-year 10-Year Action Plan</strong> — Chapter 17, the page you keep open</div>
+                    </div>
+                    <a href="#" class="btn-offer">Get Instant Access →</a>
+                    <p class="offer-guarantee">30-day money-back guarantee. Read the whole book. If it doesn't feel
+                        worth every dollar, one email gets you a full refund — no questions, no friction.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ════ CLOSE ════ -->
+    <section id="close">
+        <h2 class="close-h rv">
+            The decade ahead is going to pass either way.<br>
+            The question is what you<br><em>do with it.</em>
+        </h2>
+        <p class="close-sub rv d1">A focused ten years, working from a clear system, changes what retirement looks and
+            feels like. That system is one decision away.</p>
+        <a href="#offer" class="btn-close rv d2">I'm Ready — Get the Blueprint</a>
+        <span class="close-note rv d3">Instant access · 30-day guarantee · Keep it forever</span>
+    </section>
+
+    <footer>
+        <p class="ft">
+            © 2025 The 10-Year ETF Catch-Up Blueprint · All Rights Reserved<br>
+            <span style="font-size:.65rem;">For educational purposes only. Not personalized financial, tax, or
+                investment advice. Past performance does not guarantee future results.<br>
+                <a href="#">Privacy</a> · <a href="#">Terms</a> · <a href="#">Contact</a></span>
+        </p>
+    </footer>
+
+    <script>
+        // Scroll reveal
+        const io = new IntersectionObserver(entries => {
+            entries.forEach(e => {
+                if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); }
+            });
+        }, { threshold: 0.06, rootMargin: '0px 0px -20px 0px' });
+        document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(a => {
+            a.addEventListener('click', ev => {
+                const target = document.querySelector(a.getAttribute('href'));
+                if (target) { ev.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+            });
+        });
+    </script>
+</body>
+
+</html>
